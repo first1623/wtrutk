@@ -1,0 +1,72 @@
+<!-- 首页 -->
+<view class="page-container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <view class="title">言外之意</view>
+    <view class="subtitle">深层语义理解智能体</view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-section">
+    <textarea 
+      class="input-textarea" 
+      placeholder="请输入你想分析的文本，例如：'我真服了，每次项目汇报都被安排在最后...'"
+      placeholder-class="placeholder"
+      value="{{inputText}}"
+      bindinput="onInput"
+      maxlength="500"
+      auto-height
+    />
+    <view class="input-counter">{{inputText.length}}/500</view>
+  </view>
+
+  <!-- 示例卡片区域 -->
+  <view class="examples-section">
+    <view class="section-title">常用示例</view>
+    <view class="examples-grid">
+      <view 
+        class="example-card" 
+        wx:for="{{examples}}" 
+        wx:key="id"
+        data-text="{{item.text}}"
+        bindtap="onExampleTap"
+      >
+        <view class="example-title">{{item.title}}</view>
+        <view class="example-text">{{item.text}}</view>
+        <view class="example-tag">{{item.tag}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分析按钮 -->
+  <view class="action-section">
+    <button 
+      class="analyze-btn {{!inputText.trim() ? 'btn-disabled' : ''}}" 
+      bindtap="onAnalyzeTap"
+      loading="{{isAnalyzing}}"
+    >
+      {{isAnalyzing ? '分析中...' : '深度分析'}}
+    </button>
+    <view class="tip">智能体将分析文本的10个维度，揭示深层含义</view>
+  </view>
+
+  <!-- 历史记录（折叠） -->
+  <view class="history-section" wx:if="{{recentAnalyses.length > 0}}">
+    <view class="section-title" bindtap="toggleHistory">
+      最近分析
+      <view class="toggle-icon">{{showHistory ? '▲' : '▼'}}</view>
+    </view>
+    <view class="history-list" wx:if="{{showHistory}}">
+      <view 
+        class="history-item" 
+        wx:for="{{recentAnalyses}}" 
+        wx:key="timestamp"
+        data-index="{{index}}"
+        bindtap="onHistoryTap"
+      >
+        <view class="history-text">{{item.text.substring(0, 30)}}...</view>
+        <view class="history-time">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+{
+  "setting": {
+    "es6": false,
+    "postcss": false,
+    "minified": false,
+    "uglifyFileName": false,
+    "enhance": false,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": false,
+    "minifyWXML": false
+  },
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "__pycache__" },
+      { "type": "file", "value": "api_service.py" },
+      { "type": "file", "value": "deep_semantic_agent.py" },
+      { "type": "file", "value": "semantic_agent.py" },
+      { "type": "file", "value": "analyze_cli.py" },
+      { "type": "file", "value": "analyze_user_text.py" },
+      { "type": "file", "value": "quick_analyze.py" },
+      { "type": "file", "value": "how_to_use.py" },
+      { "type": "file", "value": "requirements.txt" },
+      { "type": "file", "value": "config.json" },
+      { "type": "file", "value": "start_api.cmd" },
+      { "type": "file", "value": "api_service.log" },
+      { "type": "file", "value": "start_api.err.log" },
+      { "type": "file", "value": "start_api.out.log" },
+      { "type": "file", "value": "caicainidexin.code-workspace" }
+    ],
+    "include": []
+  },
+  "appid": "wx5e55801f9d576904",
+  "editorSetting": {},
+  "miniprogramRoot": "./",
+  "projectname": "guestutalk"
+}

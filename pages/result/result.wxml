@@ -1,0 +1,102 @@
+<view class="page">
+  <view class="topbar">
+    <button class="back-btn" bindtap="onBackTap">Back</button>
+    <view class="page-title">Analysis</view>
+  </view>
+
+  <view class="content">
+    <view class="status-card" wx:if="{{isLoading}}">
+      Requesting API...
+    </view>
+
+    <view class="status-card error-card" wx:if="{{errorMessage}}">
+      {{errorMessage}}
+    </view>
+
+    <view class="card analyzed-card">
+      <view class="card-title">Input Text</view>
+      <view class="text-box">{{analysisData.text}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card-header">
+        <view class="card-title">Core Pattern</view>
+        <view class="pill">{{analysisData.prototype.tag}}</view>
+      </view>
+      <view class="prototype-name">{{analysisData.prototype.name}}</view>
+      <view class="body-text">{{analysisData.prototype.description}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">Motivation</view>
+      <view class="stack">
+        <view class="soft-block" wx:for="{{analysisData.motivation.levels}}" wx:key="level">
+          <view class="block-title">{{item.level}}</view>
+          <view class="body-text">{{item.content}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-header">
+        <view class="card-title">Cognitive Bias</view>
+        <view class="pill">{{analysisData.cognitive.count}} types</view>
+      </view>
+      <view class="stack">
+        <view class="list-item" wx:for="{{analysisData.cognitive.list}}" wx:key="name">
+          <view class="block-title">{{item.name}}</view>
+          <view class="body-text">{{item.description}}</view>
+          <view class="example-text">{{item.example}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-header">
+        <view class="card-title">Emotion</view>
+        <view class="pill">{{analysisData.emotion.complexity}}</view>
+      </view>
+      <view class="emotion-row" wx:for="{{analysisData.emotion.list}}" wx:key="name">
+        <view class="emotion-name">{{item.name}}</view>
+        <view class="emotion-track">
+          <view class="emotion-fill" style="width: {{item.intensity}}%;"></view>
+        </view>
+        <view class="emotion-value">{{item.intensity}}%</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">Interpersonal Position</view>
+      <view class="info-row">
+        <view class="info-label">Power</view>
+        <view class="info-value">{{analysisData.interpersonal.power}}</view>
+      </view>
+      <view class="info-row">
+        <view class="info-label">Action</view>
+        <view class="info-value">{{analysisData.interpersonal.action}}</view>
+      </view>
+      <view class="info-row">
+        <view class="info-label">Signal</view>
+        <view class="info-value">{{analysisData.interpersonal.invitation}}</view>
+      </view>
+    </view>
+
+    <view class="card highlight-card">
+      <view class="card-title">Implicit Request</view>
+      <view class="highlight-text">{{analysisData.instruction}}</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">Suggestions</view>
+      <view class="suggestion" wx:for="{{analysisData.suggestions}}" wx:key="index">
+        <view class="suggestion-index">{{index + 1}}</view>
+        <view class="suggestion-text">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <button class="secondary-btn" bindtap="onShareTap">Copy</button>
+    <button class="primary-btn" bindtap="onReanalyzeTap">Analyze Again</button>
+  </view>
+</view>
